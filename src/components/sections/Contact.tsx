@@ -14,7 +14,7 @@ export function Contact() {
           <div className="grid grid-cols-1 lg:grid-cols-12">
             <div className="p-6 md:p-10 lg:col-span-7 lg:border-r lg:border-line">
               <h2 id="contact-title" className="case-title text-h2 text-ink">
-                Hiring for investigations or on-chain analytics?
+                Hiring for blockchain analytics, investigations, or data products?
               </h2>
               <p className="mt-5 max-w-[50ch] text-lede text-ink-2">
                 Email is the quickest way to reach me. I&apos;m based in Lagos (UTC+1) and open to remote roles.

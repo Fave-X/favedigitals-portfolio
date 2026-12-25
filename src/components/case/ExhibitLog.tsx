@@ -18,7 +18,7 @@ const TAB_LABEL: Record<Filter, string> = {
 
 
 function status(item: WorkItem) {
-  const live = item.links.some((link) => /vercel\.app/.test(link.href));
+  const live = item.links.some((link) => /(vercel\.app|onrender\.com)/.test(link.href));
   return live ? "Live" : "Published";
 }
 
@@ -36,20 +36,26 @@ function LiveReading() {
 }
 
 /**
- * The file's exhibit log: folder tabs filter it, each row is one exhibit
- * with its finding, its evidence and a status stamp. Rows are links.
+ * The file's exhibit log: folder tabs filter the featured exhibits (A–F), each row
+ * links to its full case sheet, and earlier/supporting builds sit in the ledger below.
  */
 export function ExhibitLog({ items }: { items: WorkItem[] }) {
   const [filter, setFilter] = useState<Filter>("All");
-  const counts = useMemo(() => {
-    const result: Record<Filter, number> = { All: items.length, Dashboard: 0, Investigation: 0, Research: 0 };
-    items.forEach((item) => workKinds(item).forEach((kind) => (result[kind] += 1)));
-    return result;
-  }, [items]);
 
-  const rows = items
-    .map((item, index) => ({ item, letter: exhibitLetter(index) }))
-    .filter(({ item }) => filter === "All" || workKinds(item).includes(filter));
+  const indexed = useMemo(
+    () => items.map((item, index) => ({ item, letter: exhibitLetter(index) })),
+    [items],
+  );
+  const featured = useMemo(() => indexed.filter(({ item }) => !item.archived), [indexed]);
+  const archived = useMemo(() => indexed.filter(({ item }) => item.archived), [indexed]);
+
+  const counts = useMemo(() => {
+    const result: Record<Filter, number> = { All: featured.length, Dashboard: 0, Investigation: 0, Research: 0 };
+    featured.forEach(({ item }) => workKinds(item).forEach((kind) => (result[kind] += 1)));
+    return result;
+  }, [featured]);
+
+  const rows = featured.filter(({ item }) => filter === "All" || workKinds(item).includes(filter));
 
   return (
     <div>
@@ -135,6 +141,37 @@ export function ExhibitLog({ items }: { items: WorkItem[] }) {
           </li>
         ))}
       </ol>
+
+      {archived.length > 0 ? (
+        <div className="mt-12">
+          <h3 className="case-title text-[1.45rem] text-ink [font-stretch:80%]">Earlier work &amp; supporting builds</h3>
+          <ol className="mt-4 border border-line-strong bg-surface">
+            {archived.map(({ item, letter }) => (
+              <li key={item.slug} className="border-b border-line last:border-b-0">
+                <Link
+                  href={`/work/${item.slug}`}
+                  className="group grid grid-cols-1 gap-x-6 gap-y-2 px-5 py-4 text-ink no-underline transition-colors duration-150 hover:bg-accent-mist md:grid-cols-[7.5rem_5.5rem_1fr_auto] md:items-center md:px-7"
+                >
+                  <span className="exhibit-tag w-fit">Exhibit {letter}</span>
+                  <span className="typed text-[13px] text-muted">{item.date}</span>
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                      <span className="font-semibold text-ink group-hover:text-accent">{item.title}</span>
+                      <span className="stamp">{status(item)}</span>
+                    </div>
+                    <p className="mt-0.5 line-clamp-1 text-[14.5px] text-ink-2">{item.summary}</p>
+                  </div>
+                  <ArrowRight
+                    size={16}
+                    aria-hidden="true"
+                    className="hidden text-accent transition-transform group-hover:translate-x-1 md:block"
+                  />
+                </Link>
+              </li>
+            ))}
+          </ol>
+        </div>
+      ) : null}
     </div>
   );
 }

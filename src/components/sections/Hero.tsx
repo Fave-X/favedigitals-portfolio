@@ -6,8 +6,8 @@ import { Trail } from "@/components/case/Trail";
 import { SITE } from "@/data/site";
 
 const FILE_FIELDS: { label: string; value: string }[] = [
-  { label: "Investigator", value: "FaveDigitals" },
-  { label: "Subject", value: "On-chain fund flows" },
+  { label: "Analyst", value: "FaveDigitals" },
+  { label: "Focus", value: "Investigations & data tools" },
   { label: "Based", value: "Lagos, UTC+1" },
   { label: "Status", value: "Open to remote roles" },
 ];
@@ -31,7 +31,7 @@ export function Hero() {
 
         <div className="grid grid-cols-1 gap-8 pt-10 pb-12 md:pt-14 lg:grid-cols-12 lg:items-end lg:gap-10">
           <h1 id="hero-title" className="case-title text-h1 text-ink lg:col-span-8">
-            <span className="sr-only">{SITE.brand}: </span>I trace where money moves on-chain
+            <span className="sr-only">{SITE.brand}: </span>{SITE.statement}
           </h1>
           <div className="lg:col-span-4 lg:pb-2">
             <p className="max-w-[46ch] text-lede text-ink-2">{SITE.supporting}</p>

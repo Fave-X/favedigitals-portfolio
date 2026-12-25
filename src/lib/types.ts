@@ -74,6 +74,8 @@ export interface WorkItem {
   };
   /** Set when the case study still needs the owner's own findings. */
   needsFindings?: boolean;
+  /** Earlier or supporting builds shown in the archive ledger below the featured exhibits. */
+  archived?: boolean;
 }
 
 export interface TimelineEntry {

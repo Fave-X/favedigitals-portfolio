@@ -12,7 +12,7 @@ export function Work() {
           </h2>
           <p className="max-w-[52ch] text-ink-2 lg:col-span-5">
             Every case has the question, the data and method, what I found, and what the data cannot show. Each
-            figure links back to the published article or live dashboard.
+            figure links back to the live app, open-source code, or published report.
           </p>
         </div>
         <div className="mt-10">

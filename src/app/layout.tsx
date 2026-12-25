@@ -39,12 +39,12 @@ const courierPrime = localFont({
 });
 
 const DESCRIPTION =
-  "Favour Tabugbo (FaveDigitals), on-chain data analyst. Stablecoin dashboards, exploit fund tracing and published research, built from public blockchain data.";
+  "Favour Tabugbo (FaveDigitals), blockchain analyst. Multi-chain investigations, tokenised equity and stablecoin terminals, Solana execution forensics, and published research built from public blockchain data.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://favedigitals.vercel.app"),
   title: {
-    default: "Favour Tabugbo · On-chain data analyst",
+    default: "Favour Tabugbo · Blockchain analyst",
     template: "%s · Favour Tabugbo",
   },
   description: DESCRIPTION,
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
   creator: "FaveDigitals",
   robots: { index: true, follow: true },
   openGraph: {
-    title: "Favour Tabugbo · On-chain data analyst",
+    title: "Favour Tabugbo · Blockchain analyst",
     description: DESCRIPTION,
     type: "website",
     siteName: "FaveDigitals",
@@ -62,7 +62,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     site: "@FaveDigitalsHQ",
     creator: "@FaveDigitalsHQ",
-    title: "Favour Tabugbo · On-chain data analyst",
+    title: "Favour Tabugbo · Blockchain analyst",
     description: DESCRIPTION,
   },
 };

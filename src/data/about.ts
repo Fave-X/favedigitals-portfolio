@@ -1,7 +1,7 @@
 import type { TimelineEntry, ToolProof } from "@/lib/types";
 
 export const ABOUT_COPY: string[] = [
-  "I'm Favour, an on-chain data analyst working as FaveDigitals. I build dashboards and investigations from public blockchain data, and I publish how I got each number and where the data runs out.",
+  "I'm Favour, a blockchain analyst working as FaveDigitals. I investigate on-chain activity and build live, verifiable data tools from public blockchain records — publishing how I got each number and where the data runs out.",
   "My background is in lab analysis, so I work the same way on-chain: state the question, document the method, cross-check every figure that can be checked, and say plainly what the data cannot show.",
 ];
 
@@ -9,8 +9,9 @@ export const ABOUT_COPY: string[] = [
 export const TIMELINE: TimelineEntry[] = [
   {
     when: "2026",
-    what: "Analytics and published research",
-    detail: "Dollar Rails, the Binance-hack trace on Tron, ADI Chain dashboards and stablecoin research on Paragraph.",
+    what: "Blockchain investigations, live data tools and research",
+    detail:
+      "Built Azimuth, StockLedger, Titrate, Venier, TrenchLab, Dollar Rails and ADI Chain dashboards, plus the Binance-hack trace on Tron and stablecoin market-structure research.",
   },
   {
     when: "2025",
@@ -26,14 +27,14 @@ export const TIMELINE: TimelineEntry[] = [
 
 /** Each tool is listed with the work that shows it in use. */
 export const TOOL_PROOF: ToolProof[] = [
-  { tool: "SQL (DuneSQL)", proof: ["l0st-n-f0und", "adi-chain-overview"] },
-  { tool: "Dune Analytics", proof: ["l0st-n-f0und", "adi-chain-overview"] },
-  { tool: "DefiLlama, CoinGecko APIs", proof: ["dollar-rails", "adi-chain-live-dashboard"] },
-  { tool: "Blockscout, Tronscan, public RPC", proof: ["dollar-rails", "adi-chain-live-dashboard"] },
-  { tool: "TronGrid, THORChain data", proof: ["binance-hack-tron-trace"] },
-  { tool: "React, Vite, Chart.js, Tailwind", proof: ["adi-chain-live-dashboard"] },
-  { tool: "Research writing", proof: ["stablecoin-revenue-defensibility", "dollar-rails", "binance-hack-tron-trace"] },
+  { tool: "Python, FastAPI, SQLite", proof: ["azimuth", "venier", "trenchlab"] },
+  { tool: "React, TypeScript, Vite, Tailwind", proof: ["azimuth", "stockledger", "titrate", "adi-chain-live-dashboard"] },
+  { tool: "Applied AI & citation validation", proof: ["azimuth"] },
+  { tool: "TronGrid, Etherscan V2, Solana RPC, THORChain", proof: ["azimuth", "binance-hack-tron-trace", "titrate", "venier"] },
+  { tool: "CoinGecko, DefiLlama, DexScreener, Blockscout", proof: ["stockledger", "dollar-rails", "titrate", "venier", "adi-chain-live-dashboard"] },
+  { tool: "SQL (DuneSQL) & Dune Analytics", proof: ["adi-chain-overview", "l0st-n-f0und"] },
+  { tool: "Research writing", proof: ["binance-hack-tron-trace", "dollar-rails", "stablecoin-revenue-defensibility"] },
 ];
 
-/** Tools Favour lists but no published project shows yet. */
-export const ALSO_USES = ["Python", "Power BI", "Arkham", "Glassnode"];
+/** Additional tools Favour uses across investigations and monitoring. */
+export const ALSO_USES = ["Power BI", "Arkham", "Glassnode", "RugCheck", "GoPlus"];
