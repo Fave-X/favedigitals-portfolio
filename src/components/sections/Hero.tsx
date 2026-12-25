@@ -30,8 +30,12 @@ export function Hero() {
         </dl>
 
         <div className="grid grid-cols-1 gap-8 pt-10 pb-12 md:pt-14 lg:grid-cols-12 lg:items-end lg:gap-10">
-          <h1 id="hero-title" className="case-title text-h1 text-ink lg:col-span-8">
-            <span className="sr-only">{SITE.brand}: </span>{SITE.statement}
+          <h1 id="hero-title" className="hero-statement text-ink lg:col-span-8">
+            <span className="sr-only">{SITE.brand}: </span>
+            I trace on-chain flows{" "}
+            <br className="hidden md:inline" />
+            and build the tools{" "}
+            <em className="font-normal italic text-tag-ink">to prove it</em>
           </h1>
           <div className="lg:col-span-4 lg:pb-2">
             <p className="max-w-[46ch] text-lede text-ink-2">{SITE.supporting}</p>

@@ -74,6 +74,7 @@
   --font-display: var(--font-archivo), "Arial Narrow", sans-serif;
   --font-mono: var(--font-courier-prime), ui-monospace, "Courier New", monospace;
   --font-serif: var(--font-archivo), "Arial Narrow", sans-serif;
+  --font-editorial: var(--font-fraunces), Georgia, serif;
 }
 
 /* Case titles: condensed, heavy, set like a file label. */
@@ -83,6 +84,17 @@
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: -0.01em;
+}
+
+/* Hero thesis statement: expressive optical serif for balanced, editorial presence. */
+@utility hero-statement {
+  font-family: var(--font-editorial);
+  font-size: clamp(2.55rem, 5.2vw, 4.45rem);
+  line-height: 1.05;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  font-variation-settings: "opsz" 96, "SOFT" 40;
+  text-wrap: balance;
 }
 
 /* Form field label on the case sheet (labels a value, never a heading). */

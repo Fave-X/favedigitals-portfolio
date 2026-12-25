@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import localFont from "next/font/local";
+import { Fraunces } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
@@ -35,6 +36,13 @@ const courierPrime = localFont({
     { path: "./fonts/courier-prime-latin-700-normal.woff2", weight: "700" },
   ],
   variable: "--font-courier-prime",
+  display: "swap",
+});
+
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  variable: "--font-fraunces",
   display: "swap",
 });
 
@@ -77,7 +85,7 @@ export default function RootLayout({
       lang="en"
       suppressHydrationWarning
       data-theme="dark"
-      className={`dark ${archivo.variable} ${publicSans.variable} ${courierPrime.variable}`}
+      className={`dark ${archivo.variable} ${publicSans.variable} ${courierPrime.variable} ${fraunces.variable}`}
     >
       <head>
         {/* Synchronous theme initialization to prevent flash of wrong theme */}
