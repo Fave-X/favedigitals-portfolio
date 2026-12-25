@@ -11,7 +11,7 @@ export const TIMELINE: TimelineEntry[] = [
     when: "2026",
     what: "Blockchain investigations, live data tools and research",
     detail:
-      "Built Azimuth, StockLedger, Titrate, Venier, TrenchLab, Dollar Rails and ADI Chain dashboards, plus the Binance-hack trace on Tron and stablecoin market-structure research.",
+      "Built Azimuth, StockLedger, Titrate, Venier, Dollar Rails and ADI Chain dashboards, plus the Binance-hack trace on Tron and stablecoin market-structure research.",
   },
   {
     when: "2025",
@@ -27,7 +27,7 @@ export const TIMELINE: TimelineEntry[] = [
 
 /** Each tool is listed with the work that shows it in use. */
 export const TOOL_PROOF: ToolProof[] = [
-  { tool: "Python, FastAPI, SQLite", proof: ["azimuth", "venier", "trenchlab"] },
+  { tool: "Python, FastAPI, SQLite", proof: ["azimuth", "venier"] },
   { tool: "React, TypeScript, Vite, Tailwind", proof: ["azimuth", "stockledger", "titrate", "adi-chain-live-dashboard"] },
   { tool: "Applied AI & citation validation", proof: ["azimuth"] },
   { tool: "TronGrid, Etherscan V2, Solana RPC, THORChain", proof: ["azimuth", "binance-hack-tron-trace", "titrate", "venier"] },
@@ -37,4 +37,4 @@ export const TOOL_PROOF: ToolProof[] = [
 ];
 
 /** Additional tools Favour uses across investigations and monitoring. */
-export const ALSO_USES = ["Power BI", "Arkham", "Glassnode", "RugCheck", "GoPlus"];
+export const ALSO_USES = ["Power BI", "Arkham", "Glassnode"];

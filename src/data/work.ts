@@ -380,43 +380,6 @@ export const WORK: WorkItem[] = [
     },
   },
   {
-    slug: "trenchlab",
-    title: "TrenchLab",
-    kind: "Dashboard",
-    topic: "Solana · Read-only pool scanner & outcome lab",
-    date: "Dec 2026",
-    archived: true,
-    summary:
-      "A read-only Solana memecoin pool scanner and 24-hour outcome lab that logs every passed and filtered pool so safety rules can be tested against real results.",
-    stats: [
-      { value: "5 min", label: "automated read-only scan cycle over new and trending Solana pools" },
-      { value: "24h", label: "post-scan price outcome tracking stored locally in SQLite" },
-    ],
-    tools: ["Python", "SQLite", "GeckoTerminal", "RugCheck", "GoPlus"],
-    links: [{ label: "View on GitHub", href: "https://github.com/Fave-X/trenchlab" }],
-    caseStudy: {
-      question:
-        "Token safety filters get shared constantly on social media, but rarely tested against what happens afterwards. Do those rules actually screen out losers — or accidentally cut winners too?",
-      method: [
-        "Runs a strictly read-only pipeline every 5 minutes (SCOUT → ANALYST → AUDITOR → LOGGER → LAB) — it never signs transactions, touches a wallet, or asks for a private key.",
-        "Pulls new and trending Solana pools from GeckoTerminal and applies liquidity, volume, age, unique-buyer, and anti-wash filters.",
-        "Scores survivors 0–100, then runs RugCheck and GoPlus safety audits (rejecting active mint/freeze authority, unlocked LP, >30% top-10 concentration, danger flags, and missing/unknown data).",
-        "Logs every pool — passed or killed — with exact reasons to a local SQLite database and samples prices for 24 hours.",
-      ],
-      findingsLabel: "What it evaluates",
-      findings: [
-        {
-          title: "Rules tested against real outcomes",
-          body: "The built-in report measures which safety filters actually eliminate losing pools, whether the 0–100 score predicts future price movement, and which stop/trailing exit rules hold up after trading costs.",
-        },
-      ],
-      limits: [
-        "Local research tool only — it never executes trades or provides financial advice.",
-        "Unknown or missing third-party safety data triggers a strict reject rule, which trades recall for caution.",
-      ],
-    },
-  },
-  {
     slug: "stablecoin-revenue-defensibility",
     title: "Revenue defensibility for stablecoins",
     kind: "Research",
