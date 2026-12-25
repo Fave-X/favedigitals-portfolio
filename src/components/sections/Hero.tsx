@@ -35,7 +35,7 @@ export function Hero() {
             I trace on-chain flows{" "}
             <br className="hidden md:inline" />
             and build the tools{" "}
-            <em className="font-normal italic text-tag-ink">to prove it</em>
+            <em className="whitespace-nowrap font-normal italic text-tag-ink">to prove it</em>
           </h1>
           <div className="lg:col-span-4 lg:pb-2">
             <p className="max-w-[46ch] text-lede text-ink-2">{SITE.supporting}</p>
